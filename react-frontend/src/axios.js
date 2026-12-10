@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // Create an Axios instance
 const axiosInstance = axios.create({
-  baseURL: 'http://localhost:8000/api/v1/', // Replace with your API base URL
+  baseURL: '/api/v1/', // Replace with your API base URL
   headers: {
     'Content-Type': 'application/json',
   },
@@ -39,7 +39,7 @@ axiosInstance.interceptors.response.use(
         // Attempt to refresh the token
         const refreshToken = localStorage.getItem('refreshToken');
       
-        const response = await axios.post('http://localhost:8000/api/v1/token/refresh/', {
+        const response = await axios.post('/api/v1/token/refresh/', {
           refresh:refreshToken,
         });
        
