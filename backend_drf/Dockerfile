@@ -21,6 +21,6 @@ COPY . .
 
 RUN mkdir -p /app/staticfiles
 
-EXPOSE 8000
+EXPOSE 8001
 
-CMD ["sh", "-c", "python manage.py migrate && python manage.py collectstatic --noinput && gunicorn --bind 0.0.0.0:8000 stock_prediction_main.wsgi:application"]
+CMD ["sh", "-c", "python manage.py migrate && python manage.py collectstatic --noinput && gunicorn --bind 0.0.0.0:8001 stock_prediction_main.wsgi:application"]
